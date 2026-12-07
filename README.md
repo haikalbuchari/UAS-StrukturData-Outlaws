@@ -8,6 +8,7 @@ B. ANGGOTA KELOMPOK
 3. Mayong Aditya Pradana (251401125)
 
 C. DESKRIPSI PROGRAM
+
 FastTrack Logistics
 
 Aplikasi sistem logistik dan ekspedisi berbasis terminal (C++) untuk membantu admin gudang mengelola paket, melacak pengiriman, merencanakan rute kurir, dan merancang jaringan distribusi antarkota.
