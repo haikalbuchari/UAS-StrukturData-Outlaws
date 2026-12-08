@@ -1,9 +1,3 @@
-// ============================================================
-//  main.cpp  --  FastTrack Logistics (menu utama)
-//  Orang 1 : fitur_sort_search.h  (Fitur 1 & 3)
-//  Orang 2 : fitur_hash.h         (Fitur 2 & 4 + data/utilitas)
-//  Orang 3 : fitur_graf.h         (Fitur 5, 6 & 7)
-// ============================================================
 #include "fitur_graf.h"
 #include "fitur_hash.h"
 #include "fitur_sort_search.h"
