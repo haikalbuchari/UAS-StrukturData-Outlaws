@@ -16,7 +16,7 @@ inline void bangunGraf() {
     for (int i = 0; i < JUMLAH_KOTA; i++) sort(adj[i].begin(), adj[i].end());
 }
 
-// FITUR 5: PENELUSURAN JARINGAN CABANG (BFS & DFS)
+//  FITUR 5: PENELUSURAN JARINGAN CABANG (BFS & DFS)
 inline void bfs(int start) {
     vector<bool> vis(JUMLAH_KOTA, false);
     queue<int> q;
