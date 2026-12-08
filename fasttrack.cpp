@@ -12,6 +12,11 @@ using namespace std;
 const int TARIF_PER_KM = 4000;
 const int JUMLAH_KOTA = 10;
 
+// deklarasi awal (fungsi graf didefinisikan di bagian Orang 3)
+void dijkstra(int src, vector<int> &dist, vector<int> &par);
+vector<int> bangunRute(int tujuan, const vector<int> &par);
+string strRute(const vector<int> &r);
+
 // ======================= UTILITAS =======================
 string formatRp(long long x) {
     string s = to_string(x), r;
@@ -264,38 +269,6 @@ void menuSearching() {
     else cout << "Pilihan tidak valid.\n";
 }
 
-//  SHORTEST PATH (Dijkstra) 
-void dijkstra(int src, vector<int> &dist, vector<int> &par) {
-    dist.assign(JUMLAH_KOTA, INT_MAX);
-    par.assign(JUMLAH_KOTA, -1);
-    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<>> pq;
-    dist[src] = 0;
-    pq.push({0, src});
-    while (!pq.empty()) {
-        auto [d, u] = pq.top(); pq.pop();
-        if (d > dist[u]) continue;
-        for (auto [v, w] : adj[u])
-            if (dist[u] + w < dist[v]) {
-                dist[v] = dist[u] + w;
-                par[v] = u;
-                pq.push({dist[v], v});
-            }
-    }
-}
-
-vector<int> bangunRute(int tujuan, const vector<int> &par) {
-    vector<int> r;
-    for (int v = tujuan; v != -1; v = par[v]) r.push_back(v);
-    reverse(r.begin(), r.end());
-    return r;
-}
-
-string strRute(const vector<int> &r) {
-    string s;
-    for (size_t i = 0; i < r.size(); i++) s += (i ? " -> " : "") + to_string(r[i]);
-    return s;
-}
-
 //  4. MANIFEST & TRANSAKSI 
 void tambahKeManifest() {
     int id = (int)bacaAngka("\nID paket yang dimuat: ");
@@ -435,6 +408,38 @@ void simulasiTraversal() {
     cout << "DFS : ";
     dfsRek(0, vis, pertama);
     cout << "\n(Tetangga dikunjungi berurutan dari nomor kota terkecil)\n";
+}
+
+//  SHORTEST PATH (Dijkstra) 
+void dijkstra(int src, vector<int> &dist, vector<int> &par) {
+    dist.assign(JUMLAH_KOTA, INT_MAX);
+    par.assign(JUMLAH_KOTA, -1);
+    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<>> pq;
+    dist[src] = 0;
+    pq.push({0, src});
+    while (!pq.empty()) {
+        auto [d, u] = pq.top(); pq.pop();
+        if (d > dist[u]) continue;
+        for (auto [v, w] : adj[u])
+            if (dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+                par[v] = u;
+                pq.push({dist[v], v});
+            }
+    }
+}
+
+vector<int> bangunRute(int tujuan, const vector<int> &par) {
+    vector<int> r;
+    for (int v = tujuan; v != -1; v = par[v]) r.push_back(v);
+    reverse(r.begin(), r.end());
+    return r;
+}
+
+string strRute(const vector<int> &r) {
+    string s;
+    for (size_t i = 0; i < r.size(); i++) s += (i ? " -> " : "") + to_string(r[i]);
+    return s;
 }
 
 // 6. SHORTEST PATH 
